@@ -1,0 +1,147 @@
+{
+  "problem": "PC-001028",
+  "problem_number": 1028,
+  "title": "Exact catastrophe-theoretic phase diagram, crossover scaling, certified Poisson-summation quadrature bounds, and 4-shard audit for the PC-1028 sextic reference model (partial result)",
+  "claim_type": "partial_result",
+  "which_open_part": "Establishes four rigorously proved results on the dimensionless 0D sextic Landau-Ginzburg reference model solved in PC-1028 (F(z) = a*z^2/2 + b*z^4/4 + z^6/6 - h*z, h = 3/200): (1) Theorem 1: strict positivity M_V > 0 and z* > 0 everywhere for h > 0, scan diffeomorphism det = -18y/5 < 0, unique A_3 wing critical point inside (0,1)^2 with globally unique minimizer, exact closed-form coexistence curve b_coex(s) = 6h/s^3 - 4s^2/3, a_coex(s) = s^4/3 - h/s + 9h^2/s^6 with Clausius-Clapeyron slope -(z_0^2+z_+^2)/2, and exact spinodal branches; (2) Theorem 2: exact Ising-wing vs. tricritical crossover volume V_times = (8/(3h))^(6/5) <= 501.017584 (all 4 shards satisfy V <= 256 < 0.510961*V_times), exact centered Binder limits (0.270520128258 Ising wing vs. 1/3 tricritical) and non-monotonic dip to 0.101729 at V=256 vs. spurious uncentered U4_raw -> 2/3 off coexistence and finite two-well minimum, 34 certified roots of the 0D kurtosis-zero wedge 3(F''')^2 = F''F^(4) (theta_MF = 1/sqrt(6) vs. Stephanov 2011 Eq. (10) root 0.32391), two-sided metastable gap 2h|z_-| <= dF_neg <= 2hz_+, and exact iy=511 peak crossover V_cross = 93.596840 in (93.5, 93.7); (3) Theorem 3: unconditional algebraic tail-truncation bound <= 8.659e-405 (k=0) / <= 3.397e-403 (k=4) and Poisson-summation composite-midpoint error bound <= 2.704e-61 (k=0) / <= 5.258e-60 (k=4) across all (a,b) in [-3/5, 18/25] x [-1, 1/2] and V in [32, 256], plus defect audit D1-D6 including worst-case raw-moment k4 cancellation rel_err <= 1.147e-7 at V=64, idx=218974 and false-flattening witness U4_raw=+0.66583666 vs. U4_cent=-526.353020 at V=256, (ix=0, iy=511); and (4) Theorem 4: SHA-256-certified audit of all 4 raw shards (130,819,828 bytes, 1,048,576 rows, zero NaN/Inf/-0.0, 94,082 rows with U4_raw < 0, 512/512 left-boundary slices at V=32,64 vs. 0/512 at V=128,256). Does NOT solve physical 3-color QCD at high baryon density.",
+  "results": {
+    "theorem1_exact_phase_diagram": {
+      "h_exact": "3/200",
+      "z_c": "[0.354833410381, 0.354833410382]",
+      "b_c": "[-0.419689163743, -0.419689163742]",
+      "a_c": "[0.079262547373, 0.079262547374]",
+      "y_c": "[0.783023696424, 0.783023696425]",
+      "x_c": "[0.504739511894, 0.504739511895]",
+      "coex_b_minus1_a": "0.221132165175",
+      "coex_iy511_a": "0.220078693533",
+      "coex_iy511_dF_bar": "0.0075578708",
+      "max_coex_residual_upper": "3.425e-16",
+      "max_spinodal_residual_upper": "2.304e-16"
+    },
+    "theorem2_scaling_binder_kurtosis": {
+      "V_times": "[501.0175833970, 501.0175833971]",
+      "V_times_upper": "501.017584",
+      "V256_over_V_times_upper": "0.510961",
+      "U4_cent_Ising_star": "[0.270520128257, 0.270520128258]",
+      "U4_cent_tri_star": "1/3",
+      "c_chi_Ising": "[0.7378258048, 0.7378258049]",
+      "c_chi_tri": "[0.5786165196, 0.5786165197]",
+      "wing_V256_U4_cent": "0.101729",
+      "wing_V256_U4_raw": "0.331223",
+      "wing_V1048576_U4_cent": "0.269774",
+      "wing_V1048576_U4_raw": "0.659064",
+      "kurtosis_wedge_roots_certified": 34,
+      "theta_MF": "[0.40824829, 0.40824830]",
+      "stephanov_2011_eq10_root": "[0.323909, 0.323910]",
+      "iy511_dF_neg_bounds": "[0.03477816, 0.03497337]",
+      "iy511_V_cross": "93.596840"
+    },
+    "theorem3_quadrature_and_defects": {
+      "c_min_exact": "55703/468750",
+      "global_F_floor": "-179/240",
+      "Z_V_exp_VFmin_lower": "0.00643917",
+      "tail_k0_upper": "8.659e-405",
+      "tail_k4_upper": "3.397e-403",
+      "midpoint_plus_tail_k0_upper": "2.704e-61",
+      "midpoint_plus_tail_k4_upper": "5.258e-60",
+      "worst_k4_rel_err_V64_idx218974_upper": "1.147e-7",
+      "k4_sign_flips_all_shards": 0,
+      "false_flattening_V256_0_511_U4_raw": "+0.66583666",
+      "false_flattening_V256_0_511_U4_cent": "-526.353020",
+      "coex_fwhm_iy511_V256": "[0.03886610, 0.03886611]",
+      "grid_under_resolved_V_upper": "4245.3"
+    },
+    "theorem4_4shard_audit": {
+      "n_shards": 4,
+      "total_raw_shard_bytes": 130819828,
+      "total_rows": 1048576,
+      "total_U4_raw_lt_0": 94082,
+      "left_boundary_argmax_chi_slices": {
+        "32": "512/512",
+        "64": "512/512",
+        "128": "0/512",
+        "256": "0/512"
+      },
+      "argmax_chi_per_volume": {
+        "32": "(ix=0, iy=511, chi=31.5958)",
+        "64": "(ix=0, iy=511, chi=30.4555)",
+        "128": "(ix=287, iy=511, chi=24.8195)",
+        "256": "(ix=295, iy=511, chi=37.1616)"
+      },
+      "min_U4_raw_per_volume": {
+        "32": "-0.10862",
+        "64": "-0.23897",
+        "128": "-0.54079",
+        "256": "-1.22127"
+      }
+    }
+  },
+  "honest_limits": [
+    "Does not simulate physical three-color QCD with dynamical u, d, s quarks at finite baryon chemical potential or resolve the fermion sign problem.",
+    "Does not locate, confirm, or rule out a physical QCD critical endpoint beyond current lattice bounds (mu_B/T <= 2-3).",
+    "Zero-dimensional single-mode potential omits spatial gradients and correlation-length dynamics, so it exhibits mean-field/0D exponents rather than 3D Ising universality.",
+    "Does not include nuclear-matter saturation, 2SC/CFL color superconductivity, or competing dense quark-matter pairing phases.",
+    "All four archived volumes (V <= 256) lie strictly below the Ising-wing crossover volume V_times(0.015) ~ 501.02, and V = 32, 64 are dominated by finite-volume negative-well tunneling peaks."
+  ],
+  "verification": {
+    "script": "verify.sh",
+    "output": "check_output.txt",
+    "precision": "Exact fractions.Fraction rational and polynomial identities, 80-digit FLINT arb with strict ceiling/floor endpoint conversion, 80-digit mpmath reference checks, and 8/8 fail-closed tamper tests rejected",
+    "tamper_tests_rejected": "8/8",
+    "deterministic_output": true,
+    "data_archives": [
+      {
+        "path": "data/shard_audit_and_extrema.json.gz",
+        "gz_bytes": 6365,
+        "gz_sha256": "c66ddd1551e0faad301216360a64bfc6aece323cfd884cf146333c0c284b7494",
+        "raw_bytes": 24406,
+        "raw_sha256": "b3f3991cde3a64de7d85b4c27f9799e5b5bf60224e81f7703ba65827ffae1cf1"
+      },
+      {
+        "path": "data/slices_and_coexistence.json.gz",
+        "gz_bytes": 496114,
+        "gz_sha256": "9295482294a5ceaf55d13098d409545013470e0a2d1ab5d0a704293839ebe911",
+        "raw_bytes": 1205948,
+        "raw_sha256": "60a6d775e03f968315a1e00ada177560d6648c658871877b7c79abb71203b9f3"
+      },
+      {
+        "path": "data/phase_diagram_exact.json.gz",
+        "gz_bytes": 14654,
+        "gz_sha256": "dfaff3fd711118b24547312b4347be09512154fba46544702c1199a0ce29cb82",
+        "raw_bytes": 37712,
+        "raw_sha256": "b50fce1af76e61774b032d74719b7a9c7dd4446729f3e7fa28cfab840f00bcb9"
+      }
+    ]
+  },
+  "references": [
+    "https://arxiv.org/abs/hep-ph/9804290",
+    "https://doi.org/10.1103/PhysRevD.58.096007",
+    "https://arxiv.org/abs/hep-ph/9806219",
+    "https://doi.org/10.1103/PhysRevLett.81.4816",
+    "https://arxiv.org/abs/1104.1627",
+    "https://doi.org/10.1103/PhysRevLett.107.052301",
+    "https://arxiv.org/abs/1005.4814",
+    "https://arxiv.org/abs/1903.09121",
+    "https://doi.org/10.1038/s41567-020-0914-9",
+    "https://arxiv.org/abs/2002.02821",
+    "https://arxiv.org/abs/2001.08530",
+    "https://arxiv.org/abs/1909.02991",
+    "https://doi.org/10.1103/PhysRevLett.24.715",
+    "https://doi.org/10.1103/PhysRevA.4.1071",
+    "https://doi.org/10.1103/PhysRevB.7.545",
+    "https://doi.org/10.1007/BF01293604",
+    "https://doi.org/10.1103/PhysRevB.34.1841"
+  ],
+  "files": [
+    "README.md",
+    "proof.md",
+    "verify.py",
+    "verify.sh",
+    "check_output.txt",
+    "log.md",
+    "candidate.json",
+    "data/shard_audit_and_extrema.json.gz",
+    "data/slices_and_coexistence.json.gz",
+    "data/phase_diagram_exact.json.gz"
+  ]
+}

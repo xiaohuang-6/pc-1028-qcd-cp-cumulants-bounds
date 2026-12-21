@@ -1,0 +1,69 @@
+[Theorem 1] Exact catastrophe-theoretic phase diagram & coexistence curve
+  Exact identities verified in Q[z,s,m] and Q[u,z_c]:
+    F(z)-F(-z) = -2hz < 0 (z>0, h>0) => global minimizers z*>0 & M_V>0 everywhere
+    F(z_c+u)-F(z_c) = (u^4/6)[(u+3z_c)^2+z_c^2] > 0 (u!=0) => unique global min at cusp
+    det d(a,b)/d(x,y) = -18y/5 < 0 on (0,1)^2 => diffeomorphism onto scan image
+  Unique wing critical point (A_3 cusp, h=3/200):
+    z_c in [0.354833410381, 0.354833410382]
+    b_c in [-0.419689163743, -0.419689163742]
+    a_c in [0.079262547373, 0.079262547374]
+    y_c in [0.783023696424, 0.783023696425]  (in (0,1))
+    x_c in [0.504739511894, 0.504739511895]  (in (0,1))
+  Coexistence at b=-1: a_coex=0.221132165175, x=0.584276804313, z0=0.0693326600, zp=0.8460864438, U4_raw_min(inf)=-11.57724684
+  Coexistence at iy=511 (b=-0.9970717430): a_coex=0.220078693533, x=0.583594128410, dF_bar=0.0075578708, 256*dF_bar=1.934815
+  Max coexistence residual <= 3.425e-16; max spinodal residual <= 2.304e-16
+
+[Theorem 2] Exact scaling limits, crossover volume, Binder failure & kurtosis sign
+  Crossover volume V_times = (8/(3h))^(6/5) in [501.0175833970, 501.0175833971] (<= 501.017584)
+  256/V_times <= 0.510961 < 1 => all 4 shards lie in pre-asymptotic tricritical crossover
+  U4_cent_Ising* in [0.270520128257, 0.270520128258]; U4_cent_tri* = 1/3 exact
+  c_chi_Ising in [0.7378258048, 0.7378258049]; c_chi_tri in [0.5786165196, 0.5786165197]
+  Wing trajectory max rel/abs err <= 1.011e-16:
+    V=256: U4_cent=0.101729 (dip!), U4_raw=0.331223; V=1048576: U4_cent=0.269774, U4_raw=0.659064 -> 2/3
+  Exact two-well identities verified: U4_cent(p)=2-1/(3p(1-p)); U4_raw_min=1-(z0^2+zp^2)^2/(12 z0^2 zp^2)
+  Kurtosis wedge: 34 certified roots of 3(F''')^2 - F''F^(4) = 0; theta_MF in [0.40824829, 0.40824830] vs Stephanov (2011) Eq.(10) root in [0.323909, 0.323910]
+  iy=511 metastable gap: 0.03477816 <= dF_neg <= 0.03497337 (exact in [0.03487632, 0.03487633])
+  iy=511 peak crossover V_cross (a_coex beats ix=0) = 93.596840 in certified (93.5, 93.7)
+
+[Theorem 3] Certified tail-truncation, Poisson-summation quadrature & defect audit
+  Exact rational c_min = 55703/468750 (0.118833066667); F(z)/z <= -0.00059198 on [0, 0.04] => Z_V >= 0.04
+  Global potential floor: F(x) >= -179/240 (-0.745833); Z_V*exp(V F_min) >= 0.00643917
+  Tail truncation (|z|>=5/2, V>=32): k=0 <= 8.659e-405 (10^-404.06), k=4 <= 3.397e-403 (10^-402.46)
+  Poisson-summation midpoint error (eta=1/10, dz=5/2048, V in [32,256], c_eta2=0.07818698):
+    k=0: total err / Z_V <= 2.704e-61 (log10 <= -60.56)
+    k=4: total err / Z_V <= 5.258e-60 (log10 <= -59.27)
+  Worst-case k4 raw-moment cancellation check (80-digit mpmath, L=3.5, bins=4096):
+    V= 32 idx=216030 (ix=478,iy=421) k4=-1.18674796460e-08 rel_err <= 8.386e-10 (quad_diff <= 0.000e+0)
+    V= 64 idx=218974 (ix=350,iy=427) k4=-8.23502282110e-11 rel_err <= 1.147e-7 (quad_diff <= 2.01e-73)
+    V=128 idx=171490 (ix=482,iy=334) k4=-7.29139633990e-11 rel_err <= 6.046e-9 (quad_diff <= 0.000e+0)
+    V=256 idx=164287 (ix=447,iy=320) k4=+5.89601457010e-11 rel_err <= 3.003e-9 (quad_diff <= 4.37e-75)
+  False-flattening witness (V=256, ix=0, iy=511): U4_raw=+0.66583666 vs U4_cent=-526.353020
+  Coexistence FWHM (iy=511, V=256) in [0.03886610, 0.03886611] vs da=0.00234375 (16.58 bins; under-resolved for V >= 4245.3)
+
+[Theorem 4] SHA-256-certified 4-shard dataset audit (1,048,576 rows)
+  Archives SHA-256 verified: 3/3 gz + 3/3 raw + 4/4 original shards + 5/5 job metadata files
+  Raw shard bytes: 32649467 + 32726715 + 32670037 + 32773609 = 130819828
+  Total rows: 1048576 (0 NaN, 0 Inf, 0 -0.0, 0 M<0, 0 chi<=0, 0 U4_raw>2/3)
+  Total U4_raw < 0 rows across all 4 shards: 94082
+    V= 32: left_bnd=512/512, U4_raw<0= 9411, k4>0=  9421, argmax(chi)=(ix=  0,iy=511,chi=31.5958), min(U4_raw)=-0.10862, max(U4_raw)=+0.65896
+    V= 64: left_bnd=512/512, U4_raw<0=22180, k4>0= 76205, argmax(chi)=(ix=  0,iy=511,chi=30.4555), min(U4_raw)=-0.23897, max(U4_raw)=+0.66315
+    V=128: left_bnd=  0/512, U4_raw<0=31553, k4>0=147256, argmax(chi)=(ix=287,iy=511,chi=24.8195), min(U4_raw)=-0.54079, max(U4_raw)=+0.66498
+    V=256: left_bnd=  0/512, U4_raw<0=30938, k4>0=171058, argmax(chi)=(ix=295,iy=511,chi=37.1616), min(U4_raw)=-1.22127, max(U4_raw)=+0.66584
+  Critical-point nearest grid cell idx=205058 (ix=258, iy=400):
+    V= 32: M=0.102668 chi=6.7385 k4=-3.9063e-02 U4_raw=0.324877 U4_cent_ref=0.293639
+    V= 64: M=0.155478 chi=9.9346 k4=-1.6405e-02 U4_raw=0.311553 U4_cent_ref=0.226947
+    V=128: M=0.217207 chi=13.2162 k4=-4.0636e-03 U4_raw=0.305406 U4_cent_ref=0.127056
+    V=256: M=0.269789 chi=16.0275 k4=-1.1970e-03 U4_raw=0.329761 U4_cent_ref=0.101798
+
+[Tamper Tests] Executing 8 fail-closed checks on real verifier functions
+  REJECTED T1_corrupted_gz_sha256
+  REJECTED T2_wrong_raw_byte_sum
+  REJECTED T3_shifted_wing_critical_zc
+  REJECTED T4_corrupted_coexistence_curve
+  REJECTED T5_negative_order_parameter_mean
+  REJECTED T6_binder_exceeds_two_thirds
+  REJECTED T7_slice_argmax_mismatch
+  REJECTED T8_invalid_tail_bound_constant
+  Tamper tests rejected: 8/8
+
+ALL CHECKS PASSED (PC-001028 partial result).
