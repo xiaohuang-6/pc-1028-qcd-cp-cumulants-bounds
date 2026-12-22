@@ -1,0 +1,76 @@
+{
+  "id": "PC-001028",
+  "no": 1028,
+  "title": "Phase diagram of strongly interacting QCD matter at high baryon density",
+  "summary": "Consider bulk three-color QCD in equilibrium at physical up, down and strange quark masses.",
+  "statement": "Consider bulk three-color QCD in equilibrium at physical up, down and strange quark masses. Fix electric-charge and strangeness chemical potentials to zero, and let T and μ_B denote the temperature and the chemical potential conjugate to baryon number. The thermal change from hadronic matter to quark–gluon plasma near T≈156 MeV at μ_B=0 is a crossover. At low temperature and asymptotically large μ_B, weak-coupling analyses predict color–flavor-locked quark matter. Determine the equilibrium phases connecting these regimes at positive real μ_B in the thermodynamic and continuum limits. Locate the phase boundaries and determine their order where the free energy is nonanalytic, including any endpoint of the thermal first-order line if such a line exists. Smooth crossovers and closely competing pairing phases should be distinguished from genuine phase boundaries.",
+  "field": "nuclear",
+  "sub": "hot-and-dense-qcd-matter",
+  "also": [
+    "high_energy",
+    "astrophysics"
+  ],
+  "tags": [
+    "QCD phase diagram",
+    "baryon chemical potential",
+    "deconfinement",
+    "chiral symmetry restoration",
+    "color superconductivity",
+    "heavy-ion collisions"
+  ],
+  "type": "computational_prediction",
+  "status": "partially_resolved",
+  "recently_solved": false,
+  "year": 1998,
+  "evidence": "E3",
+  "tier": "grand_challenge",
+  "checked": "2026-11-30",
+  "sources": [
+    {
+      "title": "Phase diagram of QCD",
+      "venue": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "year": 1998,
+      "url": "https://doi.org/10.1103/physrevd.58.096007",
+      "role": "posed"
+    },
+    {
+      "venue": "Nature Physics 16, 907",
+      "year": 2020,
+      "url": "https://arxiv.org:443/pdf/1903.09121",
+      "role": "progress"
+    },
+    {
+      "title": "DOE/NSF Nuclear Science Advisory Committee, \"A New Era of Discovery: The 2023 Long Range Plan for Nuclear Science\" (2023)",
+      "venue": "NSAC 2023 Long Range Plan for Nuclear Science",
+      "year": 2023,
+      "url": "https://nuclearsciencefuture.org/wp-content/uploads/2024/03/23-G06476-2024-LRP-8.5x11-pcg-v1.5-3.14.24.pdf",
+      "role": "restated as open"
+    },
+    {
+      "title": "The phase diagram of dense QCD",
+      "venue": "Rept.Prog.Phys.74:014001,2011",
+      "year": 2010,
+      "url": "https://arxiv.org/abs/1005.4814",
+      "role": "survey"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "As summarized in the 2023 NSAC Long Range Plan, state-of-the-art lattice QCD calculations establish a smooth thermal crossover up to μ_B/T ≤ 2 (with expansions disfavoring a critical endpoint up to μ_B/T ≤ 2-3), while direct lattice simulations fail at higher μ_B.",
+      "url": "https://nuclearsciencefuture.org/wp-content/uploads/2024/03/23-G06476-2024-LRP-8.5x11-pcg-v1.5-3.14.24.pdf",
+      "locator": "Sec. 3.3.1.5, Mapping the QCD phase diagram, p. 32"
+    },
+    {
+      "text": "Annala et al. (2020) combined chiral effective field theory, perturbative QCD, and astrophysical neutron-star bounds to constrain the cold (T = 0) beta-equilibrated slice of dense matter and argue for quark-matter cores in maximally massive neutron stars.",
+      "url": "https://arxiv.org/abs/1903.09121",
+      "locator": "Abstract and Introduction, pp. 1-2"
+    },
+    {
+      "text": "As reviewed by Fukushima and Hatsuda (2011), weak-coupling QCD establishes color-flavor-locked color superconductivity at low temperature and asymptotically large μ_B, alongside hadronic matter at low T, low μ_B and quark-gluon plasma at high T.",
+      "url": "https://arxiv.org/abs/1005.4814",
+      "locator": "Sec. 9, Summary and concluding remarks"
+    }
+  ],
+  "still_open": "Determine the equilibrium phases of physical three-color QCD (at zero charge and strangeness chemical potentials) across positive real μ_B between the small-μ_B crossover and asymptotic color-flavor-locked quark matter in the thermodynamic and continuum limits, locating genuine phase boundaries, their orders, and any critical endpoint."
+}

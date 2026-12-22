@@ -3,7 +3,7 @@
   "problem_number": 1028,
   "title": "Exact catastrophe-theoretic phase diagram, crossover scaling, certified Poisson-summation quadrature bounds, and 4-shard audit for the PC-1028 sextic reference model (partial result)",
   "claim_type": "partial_result",
-  "which_open_part": "Establishes four rigorously proved results on the dimensionless 0D sextic Landau-Ginzburg reference model solved in PC-1028 (F(z) = a*z^2/2 + b*z^4/4 + z^6/6 - h*z, h = 3/200): (1) Theorem 1: strict positivity M_V > 0 and z* > 0 everywhere for h > 0, scan diffeomorphism det = -18y/5 < 0, unique A_3 wing critical point inside (0,1)^2 with globally unique minimizer, exact closed-form coexistence curve b_coex(s) = 6h/s^3 - 4s^2/3, a_coex(s) = s^4/3 - h/s + 9h^2/s^6 with Clausius-Clapeyron slope -(z_0^2+z_+^2)/2, and exact spinodal branches; (2) Theorem 2: exact Ising-wing vs. tricritical crossover volume V_times = (8/(3h))^(6/5) <= 501.017584 (all 4 shards satisfy V <= 256 < 0.510961*V_times), exact centered Binder limits (0.270520128258 Ising wing vs. 1/3 tricritical) and non-monotonic dip to 0.101729 at V=256 vs. spurious uncentered U4_raw -> 2/3 off coexistence and finite two-well minimum, 34 certified roots of the 0D kurtosis-zero wedge 3(F''')^2 = F''F^(4) (theta_MF = 1/sqrt(6) vs. Stephanov 2011 Eq. (10) root 0.32391), two-sided metastable gap 2h|z_-| <= dF_neg <= 2hz_+, and exact iy=511 peak crossover V_cross = 93.596840 in (93.5, 93.7); (3) Theorem 3: unconditional algebraic tail-truncation bound <= 8.659e-405 (k=0) / <= 3.397e-403 (k=4) and Poisson-summation composite-midpoint error bound <= 2.704e-61 (k=0) / <= 5.258e-60 (k=4) across all (a,b) in [-3/5, 18/25] x [-1, 1/2] and V in [32, 256], plus defect audit D1-D6 including worst-case raw-moment k4 cancellation rel_err <= 1.147e-7 at V=64, idx=218974 and false-flattening witness U4_raw=+0.66583666 vs. U4_cent=-526.353020 at V=256, (ix=0, iy=511); and (4) Theorem 4: SHA-256-certified audit of all 4 raw shards (130,819,828 bytes, 1,048,576 rows, zero NaN/Inf/-0.0, 94,082 rows with U4_raw < 0, 512/512 left-boundary slices at V=32,64 vs. 0/512 at V=128,256). Does NOT solve physical 3-color QCD at high baryon density.",
+  "which_open_part": "Establishes four rigorously proved results on the dimensionless 0D sextic Landau-Ginzburg reference model solved in PC-1028 (F(z) = a*z^2/2 + b*z^4/4 + z^6/6 - h*z, h = 3/200): (1) Theorem 1: strict positivity M_V > 0 and z* > 0 everywhere for h > 0, scan diffeomorphism det = -18y/5 < 0, unique A_3 wing critical point inside (0,1)^2 with globally unique minimizer, exact closed-form coexistence curve b_coex(s) = 6h/s^3 - 4s^2/3, a_coex(s) = s^4/3 - h/s + 9h^2/s^6 with Clausius-Clapeyron slope -(z_0^2+z_+^2)/2, and exact spinodal branches; (2) Theorem 2: exact Ising-wing vs. tricritical crossover volume V_times = (8/(3h))^(6/5) <= 501.017584 (all 4 shards satisfy V <= 256 < 0.510961*V_times), exact centered Binder limits (0.270520128258 Ising wing, Brezin & Zinn-Justin 1985 doi:10.1016/0550-3213(85)90379-7, vs. 1/3 tricritical) and non-monotonic dip to 0.101729 at V=256 vs. spurious uncentered U4_raw -> 2/3 off coexistence and finite two-well minimum, 34 certified roots of the 0D kurtosis-zero wedge 3(F''')^2 = F''F^(4) (theta_MF = 1/sqrt(6) vs. Stephanov 2011 Eq. (10) root 0.32391), unconditional metastable lower bound 2h|z_-| <= dF_neg and restricted upper bound dF_neg <= 2hz_+ iff F(z_-) <= F(-z_+) (sufficiently -z_+ <= z_{bar,-} or |z_-| < z_+; witness (ix=0, iy=511) satisfies |z_-| < z_+, while (ix=299..301, iy=511) and (a=0.8, b=-2.0) violate the unrestricted upper bound), and exact iy=511 peak crossover V_cross = 93.596840 in (93.5, 93.7); (3) Theorem 3: unconditional algebraic tail-truncation bound <= 8.659e-405 (k=0) / <= 3.397e-403 (k=4) and Poisson-summation composite-midpoint error bound <= 2.704e-61 (k=0) / <= 5.258e-60 (k=4) across all (a,b) in [-3/5, 18/25] x [-1, 1/2] and V in [32, 256], plus defect audit D1-D6 verified against bundled solve.cpp and archived worst-case rows (rel_err <= 1.147e-7 at V=64, idx=218974; false-flattening witness U4_raw=+0.66583666 vs. U4_cent=-526.353020 at V=256, (ix=0, iy=511)); and (4) Theorem 4: on-disk SHA-256 verification of bundled solve.cpp, job_files/{problem.json,README.md,stage.txt}, and 3 compact .json.gz archives, plus author-side summary records for the unbundled raw shards (results_0..3.json, 130,819,828 bytes, 1,048,576 rows, 94,082 rows with U4_raw < 0) and omitted private run.sbatch. Does NOT solve physical 3-color QCD at high baryon density.",
   "results": {
     "theorem1_exact_phase_diagram": {
       "h_exact": "3/200",
@@ -23,6 +23,7 @@
       "V_times_upper": "501.017584",
       "V256_over_V_times_upper": "0.510961",
       "U4_cent_Ising_star": "[0.270520128257, 0.270520128258]",
+      "U4_cent_Ising_star_reference": "https://doi.org/10.1016/0550-3213(85)90379-7",
       "U4_cent_tri_star": "1/3",
       "c_chi_Ising": "[0.7378258048, 0.7378258049]",
       "c_chi_tri": "[0.5786165196, 0.5786165197]",
@@ -33,7 +34,32 @@
       "kurtosis_wedge_roots_certified": 34,
       "theta_MF": "[0.40824829, 0.40824830]",
       "stephanov_2011_eq10_root": "[0.323909, 0.323910]",
+      "metastable_gap_lower_bound": "2h|z_-| <= F(z_-) - F(z_+) (unconditional)",
+      "metastable_gap_upper_bound_condition": "F(z_-) - F(z_+) <= 2hz_+ iff F(z_-) <= F(-z_+) (sufficient: -z_+ <= z_{bar,-}, or stronger |z_-| < z_+)",
+      "iy511_ix0_satisfies_abs_zm_lt_zp": true,
       "iy511_dF_neg_bounds": "[0.03477816, 0.03497337]",
+      "unrestricted_upper_bound_counterexamples": [
+        {
+          "point": "(ix=299, iy=511)",
+          "dF_neg": "[0.02489949, 0.02489950]",
+          "two_h_zp": "[0.00207395, 0.00207396]"
+        },
+        {
+          "point": "(ix=300, iy=511)",
+          "dF_neg": "[0.02556772, 0.02556773]",
+          "two_h_zp": "[0.00205081, 0.00205082]"
+        },
+        {
+          "point": "(ix=301, iy=511)",
+          "dF_neg": "[0.02621177, 0.02621178]",
+          "two_h_zp": "[0.00202821, 0.00202822]"
+        },
+        {
+          "point": "(a=0.8, b=-2.0)",
+          "dF_neg": "[0.05499400, 0.05499401]",
+          "two_h_zp": "[0.00056299, 0.00056300]"
+        }
+      ],
       "iy511_V_cross": "93.596840"
     },
     "theorem3_quadrature_and_defects": {
@@ -45,13 +71,14 @@
       "midpoint_plus_tail_k0_upper": "2.704e-61",
       "midpoint_plus_tail_k4_upper": "5.258e-60",
       "worst_k4_rel_err_V64_idx218974_upper": "1.147e-7",
-      "k4_sign_flips_all_shards": 0,
+      "k4_sign_flips_all_shards_author_side_record": 0,
       "false_flattening_V256_0_511_U4_raw": "+0.66583666",
       "false_flattening_V256_0_511_U4_cent": "-526.353020",
       "coex_fwhm_iy511_V256": "[0.03886610, 0.03886611]",
       "grid_under_resolved_V_upper": "4245.3"
     },
     "theorem4_4shard_audit": {
+      "verification_scope": "solve.cpp, job_files/{problem.json,README.md,stage.txt}, and 3 compact .json.gz archives are hashed directly on disk; raw shards (results_0..3.json, 130,819,828 bytes) and private run.sbatch are unbundled, so their hashes and full 1,048,576-row aggregate counts are author-side records in data/shard_audit_and_extrema.json.gz only.",
       "n_shards": 4,
       "total_raw_shard_bytes": 130819828,
       "total_rows": 1048576,
@@ -86,9 +113,35 @@
   "verification": {
     "script": "verify.sh",
     "output": "check_output.txt",
-    "precision": "Exact fractions.Fraction rational and polynomial identities, 80-digit FLINT arb with strict ceiling/floor endpoint conversion, 80-digit mpmath reference checks, and 8/8 fail-closed tamper tests rejected",
-    "tamper_tests_rejected": "8/8",
+    "precision": "Exact fractions.Fraction rational and polynomial identities, 80-digit FLINT arb with strict ceiling/floor endpoint conversion, 80-digit mpmath reference checks, on-disk SHA-256 verification of solve.cpp, job_files/, and 3 .json.gz archives, and 9/9 fail-closed tamper tests rejected",
+    "tamper_tests_rejected": "9/9",
     "deterministic_output": true,
+    "bundled_job_files": [
+      {
+        "path": "solve.cpp",
+        "bytes": 2628,
+        "sha256": "6d77fb3206ddf968890fa99f1f8fefff0b156981defed77dd4adabeee240349e"
+      },
+      {
+        "path": "job_files/problem.json",
+        "bytes": 4345,
+        "sha256": "91fc1f4829d5166025e68e8196a7b24be3e11e992bccde0f5e73bc8a538f7069"
+      },
+      {
+        "path": "job_files/README.md",
+        "bytes": 822,
+        "sha256": "b52c20939a68f72a5fb8a402012b8fd254508cd5f221ed94c1025d5b46fd8cd3"
+      },
+      {
+        "path": "job_files/stage.txt",
+        "bytes": 21,
+        "sha256": "f002764ce6cf7c18b28a5d18d8d10a9879b3b06b34f5199461bf0d5d23f3996e"
+      }
+    ],
+    "unbundled_author_side_files": [
+      "results_0.json..results_3.json (130,819,828 bytes total; unbundled due to size)",
+      "run.sbatch (661 bytes; omitted because it contains private cluster/account/path metadata)"
+    ],
     "data_archives": [
       {
         "path": "data/shard_audit_and_extrema.json.gz",
@@ -130,11 +183,16 @@
     "https://doi.org/10.1103/PhysRevA.4.1071",
     "https://doi.org/10.1103/PhysRevB.7.545",
     "https://doi.org/10.1007/BF01293604",
-    "https://doi.org/10.1103/PhysRevB.34.1841"
+    "https://doi.org/10.1103/PhysRevB.34.1841",
+    "https://doi.org/10.1016/0550-3213(85)90379-7"
   ],
   "files": [
     "README.md",
     "proof.md",
+    "solve.cpp",
+    "job_files/problem.json",
+    "job_files/README.md",
+    "job_files/stage.txt",
     "verify.py",
     "verify.sh",
     "check_output.txt",

@@ -4,9 +4,13 @@
 Verifies four theorems on the dimensionless sextic Landau-Ginzburg reference
 model solved in PC-1028:
   F(z; a, b, h) = a*z^2/2 + b*z^4/4 + z^6/6 - h*z,   h = 3/200 = 0.015,
-along with SHA-256-certified audit of the three compact deterministic archives
-harvested from the four raw 512x512 shards (1,048,576 rows, 130,819,828 bytes),
-and executes 8 fail-closed tamper tests invoking the real verifier functions.
+directly hashes the bundled solver and job files (solve.cpp,
+job_files/problem.json, job_files/README.md, job_files/stage.txt) together with
+the three compact deterministic archives in data/, checks internal consistency of
+the author-side records for unbundled raw shards (results_0.json..results_3.json,
+130,819,828 bytes) and omitted private batch script (run.sbatch) inside
+data/shard_audit_and_extrema.json.gz, and executes 9 fail-closed tamper tests
+invoking the real verifier functions.
 
 All reported '<=' upper bounds are strictly rounded UP (ceiling) and all '>='
 lower bounds are strictly rounded DOWN (floor) via exact Fraction / FLINT arb
@@ -45,6 +49,8 @@ EXPECTED_RAW_ARCHIVE_SHA256 = {
     "phase_diagram_exact.json.gz": "b50fce1af76e61774b032d74719b7a9c7dd4446729f3e7fa28cfab840f00bcb9",
 }
 
+# Author-side recorded digests for the unbundled raw shards (130,819,828 bytes;
+# not packaged in this repository, so checked only against the summary archive).
 EXPECTED_ORIGINAL_SHARDS = {
     "results_0.json": (32, 32649467, "59e19336e613d57b3a8e791c3df07565b70638811d626360520d757026bb82d3"),
     "results_1.json": (64, 32726715, "1dac7a1bec87fb7223dcdcade4dcf3fb66f2d72a52acdca565ef32238254a9e7"),
@@ -52,11 +58,15 @@ EXPECTED_ORIGINAL_SHARDS = {
     "results_3.json": (256, 32773609, "dee0ed3b44ff48bf10de7b0ed8daa720f9ad114f73cfae112a6412c67bc03d67"),
 }
 EXPECTED_TOTAL_RAW_SHARD_BYTES = 130819828
-EXPECTED_SOURCE_SHA256 = {
-    "solve.cpp": (2628, "6d77fb3206ddf968890fa99f1f8fefff0b156981defed77dd4adabeee240349e"),
-    "problem.json": (4345, "91fc1f4829d5166025e68e8196a7b24be3e11e992bccde0f5e73bc8a538f7069"),
-    "README.md": (822, "b52c20939a68f72a5fb8a402012b8fd254508cd5f221ed94c1025d5b46fd8cd3"),
-    "stage.txt": (21, "f002764ce6cf7c18b28a5d18d8d10a9879b3b06b34f5199461bf0d5d23f3996e"),
+# Bundled solver and clean job metadata files (directly hashed on disk).
+EXPECTED_BUNDLED_JOB_FILES = {
+    "solve.cpp": (ROOT / "solve.cpp", 2628, "6d77fb3206ddf968890fa99f1f8fefff0b156981defed77dd4adabeee240349e"),
+    "problem.json": (ROOT / "job_files" / "problem.json", 4345, "91fc1f4829d5166025e68e8196a7b24be3e11e992bccde0f5e73bc8a538f7069"),
+    "README.md": (ROOT / "job_files" / "README.md", 822, "b52c20939a68f72a5fb8a402012b8fd254508cd5f221ed94c1025d5b46fd8cd3"),
+    "stage.txt": (ROOT / "job_files" / "stage.txt", 21, "f002764ce6cf7c18b28a5d18d8d10a9879b3b06b34f5199461bf0d5d23f3996e"),
+}
+# Omitted private batch script (contains cluster/account/path metadata; recorded only in archive).
+EXPECTED_UNBUNDLED_SOURCE_RECORDS = {
     "run.sbatch": (661, "f6e2a7aa75ece7458ff3384cabbcdafb68a8e18ab1a5391e28e96dcf8513f293"),
 }
 
@@ -424,6 +434,77 @@ def verify_theorem1():
 # ---------------------------------------------------------------------------
 # Theorem 2: Crossover volume, Binder pathologies, kurtosis sign, V-crossover
 # ---------------------------------------------------------------------------
+def find_extrema_neg_pos(a: arb, b: arb):
+    """Locate the negative local min, negative barrier, and positive global min on [-3, 3]."""
+    fp = lambda z: z**5 + b * z**3 + a * z - H_ARB
+    fpp = lambda z: 5 * z**4 + 3 * b * z**2 + a
+    F_fn = lambda z: a * z**2 / 2 + b * z**4 / 4 + z**6 / 6 - H_ARB * z
+
+    roots = []
+    n_scan = 2400
+    lo_all = arb(-3)
+    step = arb(6) / n_scan
+    prev_z = lo_all
+    prev_v = fp(prev_z)
+    for k in range(1, n_scan + 1):
+        cur_z = lo_all + arb(k) * step
+        cur_v = fp(cur_z)
+        if (prev_v > 0 and cur_v < 0) or (prev_v < 0 and cur_v > 0):
+            l, r = prev_z, cur_z
+            sl = prev_v > 0
+            for _ in range(260):
+                mid = (l + r) / 2
+                if (fp(mid) > 0) == sl:
+                    l = mid
+                else:
+                    r = mid
+            roots.append(l.union(r))
+        prev_z, prev_v = cur_z, cur_v
+
+    neg_mins = [r for r in roots if r < 0 and fpp(r) > 0]
+    neg_maxs = [r for r in roots if r < 0 and fpp(r) < 0]
+    pos_mins = [r for r in roots if r > 0 and fpp(r) > 0]
+    # By Descartes' rule of signs on -F'(-u) = u^5 + b u^3 + a u + h, at most 2 negative roots exist.
+    require(len(neg_mins) == 1 and len(neg_maxs) == 1, "Expected unique negative local min and barrier")
+    require(len(pos_mins) >= 1, "Expected at least one positive local minimum")
+    zm, zbar_m = neg_mins[0], neg_maxs[0]
+    require(zm < zbar_m < arb(0), "Expected z_- < z_{bar,-} < 0")
+    zp = pos_mins[0]
+    for r in pos_mins[1:]:
+        if F_fn(r) < F_fn(zp):
+            zp = r
+    # Confirm global minimum lies in (-3, 3): for |z| >= 3, b >= -2, a >= -3/5, h = 3/200,
+    # F(z)/z^6 >= 1/6 - 2/(4*9) - (3/10)/81 - (3/200)/729 > 0.107 > 0, so F(z) > 78 > F(zp).
+    require(b >= arb(-2) and a >= arb(-3) / 5, "Domain guard for |z| >= 3 floor")
+    require(F_fn(zp) < arb(1), "Expected F(z_+) < 1 so |z| >= 3 cannot contain global minimum")
+    return zm, zbar_m, zp, F_fn
+
+
+def check_metastable_gap_bound(zm: arb, zbar_m: arb, zp: arb, h: arb, F_fn, assert_upper_hyp: bool = False):
+    """Verify unconditional lower bound 2h|z_-| <= F(z_-)-F(z_+) and restricted upper bound.
+
+    Exact equivalence: F(z_-) - F(z_+) <= 2*h*z_+  <=>  F(z_-) <= F(-z_+).
+    Sufficient chain: (|z_-| < z_+)  =>  (-z_+ <= z_{bar,-})  =>  (F(z_-) <= F(-z_+)).
+    """
+    require(zm < zbar_m < arb(0) < zp, "Invalid extremum ordering")
+    dF = F_fn(zm) - F_fn(zp)
+    lo = 2 * h * abs(zm)
+    hi = 2 * h * zp
+    require(dF >= lo, f"Unconditional lower bound failed: {dF} < {lo}")
+    hyp_abs = bool(abs(zm) < zp)
+    hyp_bar = bool(-zp <= zbar_m)
+    hyp_exact = bool(F_fn(zm) <= F_fn(-zp))
+    if hyp_abs:
+        require(hyp_bar, "|z_-| < z_+ must imply -z_+ <= z_{bar,-}")
+    if hyp_bar:
+        require(hyp_exact, "-z_+ <= z_{bar,-} must imply F(z_-) <= F(-z_+)")
+    if assert_upper_hyp:
+        require(hyp_exact, "Restricted upper-bound hypothesis F(z_-) <= F(-z_+) violated")
+    if hyp_exact:
+        require(dF <= hi, f"Restricted upper bound failed: {dF} > {hi}")
+    return dF, lo, hi, hyp_abs, hyp_bar, hyp_exact
+
+
 def verify_theorem2(pd: dict, sl: dict, zc: arb, bc: arb, ac: arb):
     print("\n[Theorem 2] Exact scaling limits, crossover volume, Binder failure & kurtosis sign")
     wp = pd["wing_critical_point"]
@@ -564,24 +645,32 @@ def verify_theorem2(pd: dict, sl: dict, zc: arb, bc: arb, ac: arb):
             "Stephanov (2011) Eq. (10) root bracket failed")
     theta_mf = (arb(1) / 6).sqrt()
 
-    # Verify iy=511 two-sided metastable gap and exact V_cross bracket
+    # Verify iy=511 two-sided metastable gap (under |z_-| < z_+) and counterexamples without hypothesis
     b511 = arb(1) / 2 - arb(3) / 2 * (arb(1023) / 1024) ** 2
-    a511_neg = arb(6) / 5 * (arb(1) / 1024 - arb(1) / 2) + arb(3) / 25 * (arb(1023) / 1024) ** 2
-    def find_root(fp_fn, lo, hi):
-        s_lo = fp_fn(lo) > 0
-        for _ in range(200):
-            mid = (lo + hi) / 2
-            if (fp_fn(mid) > 0) == s_lo:
-                lo = mid
-            else:
-                hi = mid
-        return (lo + hi) / 2
-    fp_neg = lambda z: z**5 + b511 * z**3 + a511_neg * z - H_ARB
-    F_neg = lambda z: a511_neg * z**2 / 2 + b511 * z**4 / 4 + z**6 / 6 - H_ARB * z
-    zm = find_root(fp_neg, arb("-2"), arb("-0.5"))
-    zp = find_root(fp_neg, arb("0.5"), arb("2"))
-    dF_neg = F_neg(zm) - F_neg(zp)
-    require(2 * H_ARB * abs(zm) <= dF_neg <= 2 * H_ARB * zp, "Two-sided metastable gap bound violated")
+    a511_ix = lambda ix: arb(6) / 5 * ((arb(ix) + arb(1) / 2) / GRID_N - arb(1) / 2) + arb(3) / 25 * (arb(1023) / 1024) ** 2
+    zm, zbar_m, zp, F_neg = find_extrema_neg_pos(a511_ix(0), b511)
+    dF_neg, gap_lo, gap_hi, h_abs, h_bar, h_ex = check_metastable_gap_bound(
+        zm, zbar_m, zp, H_ARB, F_neg, assert_upper_hyp=True
+    )
+    require(h_abs and h_bar and h_ex, "Expected (ix=0, iy=511) to satisfy |z_-| < z_+ and upper-bound hypotheses")
+    require(gap_lo <= dF_neg <= gap_hi, "Two-sided metastable gap bound violated at (0, 511)")
+
+    # Verify the four counterexamples where -z_+ > z_{bar,-} breaks the unrestricted upper bound
+    cex_specs = [
+        ("(ix=299, iy=511)", a511_ix(299), b511),
+        ("(ix=300, iy=511)", a511_ix(300), b511),
+        ("(ix=301, iy=511)", a511_ix(301), b511),
+        ("(a=0.8, b=-2.0)", arb(8) / 10, arb(-2)),
+    ]
+    cex_rows = []
+    for label, a_cx, b_cx in cex_specs:
+        zm_c, zb_c, zp_c, F_c = find_extrema_neg_pos(a_cx, b_cx)
+        dF_c, _, hi_c, ha_c, hb_c, he_c = check_metastable_gap_bound(
+            zm_c, zb_c, zp_c, H_ARB, F_c, assert_upper_hyp=False
+        )
+        require(not ha_c and not hb_c and not he_c, f"Counterexample {label} unexpectedly met upper-bound hypothesis")
+        require(dF_c > hi_c, f"Counterexample {label} failed to violate unrestricted upper bound")
+        cex_rows.append((label, dF_c, hi_c))
 
     # Verify V_cross bracket at iy=511 directly with mpmath
     b511_mp = mp.mpf(1) / 2 - mp.mpf(3) / 2 * (mp.mpf(1023) / 1024) ** 2
@@ -616,8 +705,11 @@ def verify_theorem2(pd: dict, sl: dict, zc: arb, bc: arb, ac: arb):
     print(f"  Exact two-well identities verified: U4_cent(p)=2-1/(3p(1-p)); U4_raw_min=1-(z0^2+zp^2)^2/(12 z0^2 zp^2)")
     print(f"  Kurtosis wedge: {n_wedge_roots} certified roots of 3(F''')^2 - F''F^(4) = 0; "
           f"theta_MF in {fmt_arb_interval(theta_mf, 8)} vs Stephanov (2011) Eq.(10) root in [0.323909, 0.323910]")
-    print(f"  iy=511 metastable gap: {arb_floor_dec(2*H_ARB*abs(zm), 8)} <= dF_neg <= {arb_ceil_dec(2*H_ARB*zp, 8)} "
+    print(f"  iy=511 (ix=0) metastable gap (|z_-|<z_+ satisfied): {arb_floor_dec(gap_lo, 8)} <= dF_neg <= {arb_ceil_dec(gap_hi, 8)} "
           f"(exact in {fmt_arb_interval(dF_neg, 8)})")
+    print("  Unrestricted upper-bound counterexamples (-z_+ > z_{bar,-}, lower bound still holds):")
+    for label, dF_c, hi_c in cex_rows:
+        print(f"    {label}: dF_neg in {fmt_arb_interval(dF_c, 8)} > 2*h*z_+ in {fmt_arb_interval(hi_c, 8)}")
     print(f"  iy=511 peak crossover V_cross (a_coex beats ix=0) = {float(vc):.6f} in certified (93.5, 93.7)")
 
 
@@ -785,8 +877,19 @@ def verify_theorem3(sa: dict, pd: dict):
 
 
 # ---------------------------------------------------------------------------
-# Theorem 4: Full 4-shard dataset audit
+# Theorem 4: Bundled-file SHA-256 verification + archived shard summary check
 # ---------------------------------------------------------------------------
+def audit_bundled_job_files(sa: dict):
+    """Hash solve.cpp and clean job metadata files directly on disk and match archive records."""
+    for fn, (path, eb, esha) in EXPECTED_BUNDLED_JOB_FILES.items():
+        require(path.is_file(), f"Missing bundled job file: {path}")
+        raw = path.read_bytes()
+        sha = hashlib.sha256(raw).hexdigest()
+        require(len(raw) == eb and sha == esha, f"On-disk hash/size mismatch for {fn}: {len(raw)} {sha}")
+        rec = sa["source_files"][fn]
+        require(rec["bytes"] == eb and rec["sha256"] == esha, f"Archive source record mismatch for {fn}")
+
+
 def audit_shards(sa: dict):
     require(sa["total_rows"] == 4 * GRID_N * GRID_N, "Unexpected total row count")
     sum_bytes = sum(s["bytes"] for s in sa["shards"])
@@ -794,10 +897,12 @@ def audit_shards(sa: dict):
             f"Raw shard byte sum mismatch: {sum_bytes}")
     require(len(sa["shards"]) == 4, "Expected 4 shards")
 
-    # Check source file hashes recorded
-    for fn, (eb, esha) in EXPECTED_SOURCE_SHA256.items():
+    # Directly hash bundled solver + clean job files on disk
+    audit_bundled_job_files(sa)
+    # Check author-side recorded digest for omitted private batch script
+    for fn, (eb, esha) in EXPECTED_UNBUNDLED_SOURCE_RECORDS.items():
         rec = sa["source_files"][fn]
-        require(rec["bytes"] == eb and rec["sha256"] == esha, f"Source hash mismatch for {fn}")
+        require(rec["bytes"] == eb and rec["sha256"] == esha, f"Recorded source hash mismatch for {fn}")
 
     tot_u4_neg = 0
     for sh in sa["shards"]:
@@ -856,13 +961,14 @@ def audit_slices(sl: dict):
 
 
 def verify_theorem4(sa: dict, sl: dict):
-    print("\n[Theorem 4] SHA-256-certified 4-shard dataset audit (1,048,576 rows)")
+    print("\n[Theorem 4] Bundled-file SHA-256 verification & archived 4-shard summary (author-side raw shards unbundled)")
     sum_bytes, tot_u4_neg = audit_shards(sa)
     audit_slices(sl)
-    print(f"  Archives SHA-256 verified: 3/3 gz + 3/3 raw + 4/4 original shards + 5/5 job metadata files")
-    print(f"  Raw shard bytes: {' + '.join(str(s['bytes']) for s in sa['shards'])} = {sum_bytes}")
-    print(f"  Total rows: {sa['total_rows']} (0 NaN, 0 Inf, 0 -0.0, 0 M<0, 0 chi<=0, 0 U4_raw>2/3)")
-    print(f"  Total U4_raw < 0 rows across all 4 shards: {tot_u4_neg}")
+    print("  On-disk SHA-256 verified: 3/3 gz + 3/3 raw archives + solve.cpp + 3/3 job_files (problem.json, README.md, stage.txt)")
+    print(f"  Author-side records only (unbundled, not re-hashed here): 4/4 raw shards (results_0..3.json, {sum_bytes} bytes) + omitted run.sbatch")
+    print(f"  Recorded raw shard bytes: {' + '.join(str(s['bytes']) for s in sa['shards'])} = {sum_bytes}")
+    print(f"  Recorded total rows: {sa['total_rows']} (0 NaN, 0 Inf, 0 -0.0, 0 M<0, 0 chi<=0, 0 U4_raw>2/3)")
+    print(f"  Recorded U4_raw < 0 rows across all 4 shards: {tot_u4_neg}")
     for sh in sa["shards"]:
         ex = sh["extrema"]
         c = sh["counts"]
@@ -877,10 +983,10 @@ def verify_theorem4(sa: dict, sl: dict):
 
 
 # ---------------------------------------------------------------------------
-# 8 genuine fail-closed tamper tests invoking real verifier functions
+# 9 genuine fail-closed tamper tests invoking real verifier functions
 # ---------------------------------------------------------------------------
 def run_tamper_tests(sa: dict, sl: dict, pd: dict, zc: arb, bc: arb):
-    print("\n[Tamper Tests] Executing 8 fail-closed checks on real verifier functions")
+    print("\n[Tamper Tests] Executing 9 fail-closed checks on real verifier functions")
     passed = []
 
     def expect_fail(name: str, fn):
@@ -933,6 +1039,12 @@ def run_tamper_tests(sa: dict, sl: dict, pd: dict, zc: arb, bc: arb):
     def t8():
         verify_tail_and_midpoint_bounds([55704, 468750])
 
+    def t9():
+        b511 = arb(1) / 2 - arb(3) / 2 * (arb(1023) / 1024) ** 2
+        a299 = arb(6) / 5 * ((arb(299) + arb(1) / 2) / GRID_N - arb(1) / 2) + arb(3) / 25 * (arb(1023) / 1024) ** 2
+        zm_c, zb_c, zp_c, F_c = find_extrema_neg_pos(a299, b511)
+        check_metastable_gap_bound(zm_c, zb_c, zp_c, H_ARB, F_c, assert_upper_hyp=True)
+
     expect_fail("T1_corrupted_gz_sha256", t1)
     expect_fail("T2_wrong_raw_byte_sum", t2)
     expect_fail("T3_shifted_wing_critical_zc", t3)
@@ -941,10 +1053,11 @@ def run_tamper_tests(sa: dict, sl: dict, pd: dict, zc: arb, bc: arb):
     expect_fail("T6_binder_exceeds_two_thirds", t6)
     expect_fail("T7_slice_argmax_mismatch", t7)
     expect_fail("T8_invalid_tail_bound_constant", t8)
+    expect_fail("T9_unrestricted_gap_upper_bound", t9)
 
     for name in passed:
         print(f"  REJECTED {name}")
-    print(f"  Tamper tests rejected: {len(passed)}/8")
+    print(f"  Tamper tests rejected: {len(passed)}/9")
 
 
 def main() -> None:

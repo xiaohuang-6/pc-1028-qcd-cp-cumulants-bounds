@@ -22,7 +22,12 @@
     V=256: U4_cent=0.101729 (dip!), U4_raw=0.331223; V=1048576: U4_cent=0.269774, U4_raw=0.659064 -> 2/3
   Exact two-well identities verified: U4_cent(p)=2-1/(3p(1-p)); U4_raw_min=1-(z0^2+zp^2)^2/(12 z0^2 zp^2)
   Kurtosis wedge: 34 certified roots of 3(F''')^2 - F''F^(4) = 0; theta_MF in [0.40824829, 0.40824830] vs Stephanov (2011) Eq.(10) root in [0.323909, 0.323910]
-  iy=511 metastable gap: 0.03477816 <= dF_neg <= 0.03497337 (exact in [0.03487632, 0.03487633])
+  iy=511 (ix=0) metastable gap (|z_-|<z_+ satisfied): 0.03477816 <= dF_neg <= 0.03497337 (exact in [0.03487632, 0.03487633])
+  Unrestricted upper-bound counterexamples (-z_+ > z_{bar,-}, lower bound still holds):
+    (ix=299, iy=511): dF_neg in [0.02489949, 0.02489950] > 2*h*z_+ in [0.00207395, 0.00207396]
+    (ix=300, iy=511): dF_neg in [0.02556772, 0.02556773] > 2*h*z_+ in [0.00205081, 0.00205082]
+    (ix=301, iy=511): dF_neg in [0.02621177, 0.02621178] > 2*h*z_+ in [0.00202821, 0.00202822]
+    (a=0.8, b=-2.0): dF_neg in [0.05499400, 0.05499401] > 2*h*z_+ in [0.00056299, 0.00056300]
   iy=511 peak crossover V_cross (a_coex beats ix=0) = 93.596840 in certified (93.5, 93.7)
 
 [Theorem 3] Certified tail-truncation, Poisson-summation quadrature & defect audit
@@ -40,11 +45,12 @@
   False-flattening witness (V=256, ix=0, iy=511): U4_raw=+0.66583666 vs U4_cent=-526.353020
   Coexistence FWHM (iy=511, V=256) in [0.03886610, 0.03886611] vs da=0.00234375 (16.58 bins; under-resolved for V >= 4245.3)
 
-[Theorem 4] SHA-256-certified 4-shard dataset audit (1,048,576 rows)
-  Archives SHA-256 verified: 3/3 gz + 3/3 raw + 4/4 original shards + 5/5 job metadata files
-  Raw shard bytes: 32649467 + 32726715 + 32670037 + 32773609 = 130819828
-  Total rows: 1048576 (0 NaN, 0 Inf, 0 -0.0, 0 M<0, 0 chi<=0, 0 U4_raw>2/3)
-  Total U4_raw < 0 rows across all 4 shards: 94082
+[Theorem 4] Bundled-file SHA-256 verification & archived 4-shard summary (author-side raw shards unbundled)
+  On-disk SHA-256 verified: 3/3 gz + 3/3 raw archives + solve.cpp + 3/3 job_files (problem.json, README.md, stage.txt)
+  Author-side records only (unbundled, not re-hashed here): 4/4 raw shards (results_0..3.json, 130819828 bytes) + omitted run.sbatch
+  Recorded raw shard bytes: 32649467 + 32726715 + 32670037 + 32773609 = 130819828
+  Recorded total rows: 1048576 (0 NaN, 0 Inf, 0 -0.0, 0 M<0, 0 chi<=0, 0 U4_raw>2/3)
+  Recorded U4_raw < 0 rows across all 4 shards: 94082
     V= 32: left_bnd=512/512, U4_raw<0= 9411, k4>0=  9421, argmax(chi)=(ix=  0,iy=511,chi=31.5958), min(U4_raw)=-0.10862, max(U4_raw)=+0.65896
     V= 64: left_bnd=512/512, U4_raw<0=22180, k4>0= 76205, argmax(chi)=(ix=  0,iy=511,chi=30.4555), min(U4_raw)=-0.23897, max(U4_raw)=+0.66315
     V=128: left_bnd=  0/512, U4_raw<0=31553, k4>0=147256, argmax(chi)=(ix=287,iy=511,chi=24.8195), min(U4_raw)=-0.54079, max(U4_raw)=+0.66498
@@ -55,7 +61,7 @@
     V=128: M=0.217207 chi=13.2162 k4=-4.0636e-03 U4_raw=0.305406 U4_cent_ref=0.127056
     V=256: M=0.269789 chi=16.0275 k4=-1.1970e-03 U4_raw=0.329761 U4_cent_ref=0.101798
 
-[Tamper Tests] Executing 8 fail-closed checks on real verifier functions
+[Tamper Tests] Executing 9 fail-closed checks on real verifier functions
   REJECTED T1_corrupted_gz_sha256
   REJECTED T2_wrong_raw_byte_sum
   REJECTED T3_shifted_wing_critical_zc
@@ -64,6 +70,7 @@
   REJECTED T6_binder_exceeds_two_thirds
   REJECTED T7_slice_argmax_mismatch
   REJECTED T8_invalid_tail_bound_constant
-  Tamper tests rejected: 8/8
+  REJECTED T9_unrestricted_gap_upper_bound
+  Tamper tests rejected: 9/9
 
 ALL CHECKS PASSED (PC-001028 partial result).
